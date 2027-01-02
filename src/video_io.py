@@ -11,7 +11,9 @@ def open_video(path):
     cap = cv2.VideoCapture(str(path))
     if not cap.isOpened():
         cap.release()
-        raise FileNotFoundError(f"Cannot open video: {path}")
+        if not Path(path).is_file():
+            raise FileNotFoundError(f"Video not found: {path}")
+        raise ValueError(f"Damaged or unsupported video: {path}")
     return cap
 
 
