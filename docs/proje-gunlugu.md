@@ -59,6 +59,12 @@ neden onu seçtik, hangi sorunu nasıl çözdük?
 - **Karar:** 5. gündeki ölçümde düzeltilmiş etiket kullanılacak.
 - **Ders:** Cevap anahtarı da hatalı olabilir.
 
+### S7. Bozuk video "bulunamadı" hatası veriyordu (Gün 1-3 incelemesi)
+- **Belirti:** Yarım inmiş bir video `FileNotFoundError` veriyordu, oysa dosya yerindeydi.
+- **Nasıl bulundu:** Kod bozuk dosya, klasör ve yarım videoyla denendi.
+- **Çözüm:** İki durum ayrıldı: dosya yoksa `FileNotFoundError`, dosya bozuksa `ValueError`.
+- **Ders:** Hata mesajı, kullanıcıyı doğru sebebe götürmeli.
+
 ## 3. Ölçümler
 
 | Gün | Ne ölçüldü? | Sonuç |
@@ -66,6 +72,10 @@ neden onu seçtik, hangi sorunu nasıl çözdük?
 | 1 | CSV satırı / video karesi | 517 / 517 |
 | 1 | Topun görünmediği kare (asıl CSV) | 28 / 517 (%5,4) |
 | 2 | Video | 1280x720, 30 fps, 17,2 saniye |
+| 3 | Video okuma hızı | yaklaşık 650 kare/saniye (517 kare 0,8 saniye) |
+| 3 | Video okurken RAM artışı | 54 MB |
+| 3 | Video okurken CPU | 12 çekirdekten ortalama 1,7'si |
+| 3 | TrackNetV3'ün veri hazırlığı | 517 kare için yaklaşık 4,4 GB RAM (130 karelik ölçümden hesaplandı) |
 
 ## 4. Mülakat soruları
 
