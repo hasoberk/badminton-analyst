@@ -87,3 +87,16 @@ arka plan görüntüsüne birlikte bakar, hareketi ipucu olarak kullanır.
 
 **Neden modeli kendin eğitmedin?**
 Çok etiketli veri gerekir ve iyi bir açık model var. Emeğimi kendi katkım olan vuruş türü modeline ayırdım.
+
+**TrackNet neden 8 kareye birlikte bakıyor?**
+Tek karede top küçük ve bulanıktır, beyaz çizgi veya reklam yazısıyla karışabilir. Ardışık karelerde
+ise top düzenli bir yol izler, çizgi yerinde durur. Model topu görüntüsünden ve hareketinden birlikte tanır.
+
+**Arka plan için neden ortalama değil medyan?**
+Bir pikselden oyuncu geçince ortalama bozulur, medyan bozulmaz. Örnek: 100, 100, 20, 100, 20, 100, 100
+değerlerinin ortalaması 77, medyanı 100'dür; gerçek zemin 100'dür. Sınırı: bir nesne karelerin yarısından
+fazlasında aynı yerde durursa arka plan sanılır.
+
+**Başkasının kodunu neden belli bir commit'e sabitledin?**
+Repo sahibi kodu değiştirirse notebook bozulabilir veya sonuçlar değişebilir. Sabit commit ile aynı kod
+her zaman aynı şekilde çalışır. Dezavantajı: yeni düzeltmeler kendiliğinden gelmez, bilerek güncellenir.
